@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM — Premium Gold Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<nav id="mainNav">
+  <a href="#" class="nav-logo">AUR<span>UM</span></a>
+  <ul class="nav-links">
+    <li><a href="#calculator">Live Price</a></li>
+    <li><a href="#products">Buy Gold</a></li>
+    <li><a href="#sell">Sell Gold</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#calculator" class="nav-cta">Get Started</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <svg class="hero-ornament" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="210" cy="210" r="200" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="210" cy="210" r="150" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="210" cy="210" r="100" stroke="#C9A84C" stroke-width="0.5"/>
+    <line x1="210" y1="10" x2="210" y2="410" stroke="#C9A84C" stroke-width="0.5"/>
+    <line x1="10" y1="210" x2="410" y2="210" stroke="#C9A84C" stroke-width="0.5"/>
+    <line x1="69" y1="69" x2="351" y2="351" stroke="#C9A84C" stroke-width="0.5"/>
+    <line x1="351" y1="69" x2="69" y2="351" stroke="#C9A84C" stroke-width="0.5"/>
+    <polygon points="210,10 251,89 340,69 310,152 410,210 310,268 340,351 251,331 210,410 169,331 80,351 110,268 10,210 110,152 80,69 169,89" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Trusted Since 2008</div>
+    <h1 class="hero-h1">
+      Trade Gold<br>with <em>Confidence</em><br>&amp; Precision
+    </h1>
+    <p class="hero-sub">
+      Premium gold bullion, coins, and bars — bought and sold at transparent market rates. Your wealth, secured in the world's most enduring asset.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Buy Gold Now →</a>
+      <a href="#sell" class="btn-outline">Sell Your Gold</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">$2.4B</span>
+        <span class="stat-label">Total Traded</span>
+      </div>
+      <div>
+        <span class="stat-num">180K+</span>
+        <span class="stat-label">Customers</span>
+      </div>
+      <div>
+        <span class="stat-num">99.9%</span>
+        <span class="stat-label">Purity Guarantee</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+
+<section id="calculator">
+  <div class="section-eyebrow">Real-Time Market Prices</div>
+  <h2 class="section-title">Live Gold <em>Price Calculator</em></h2>
+  <p class="section-sub">Calculate the exact value of your gold purchase or sale at current market rates — no hidden fees.</p>
+
+  <div class="calc-grid">
+    <!-- BUY CALCULATOR -->
+    <div class="calc-card">
+      <h3 class="calc-title">Buy Gold <span>Calculator</span></h3>
+      <div class="price-display">
+        <div>
+          <div class="price-label">Live Gold Price</div>
+          <div class="price-val" id="goldPriceBuy">$2,034.50</div>
+          <div class="price-unit"><span class="live-dot" id="liveDot"></span><span id="priceUnitText">per troy ounce · Connecting to live market…</span></div>
+        </div>
+        <div class="price-up" id="priceChangeBadge">▲ +0.00%</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Product Type</label>
+        <select class="form-control" id="buyProduct" onchange="calcBuy()">
+          <option value="1">Gold Bar — 1 oz (99.99% fine)</option>
+          <option value="0.5">Gold Bar — 1/2 oz (99.99% fine)</option>
+          <option value="0.25">Gold Bar — 1/4 oz (99.99% fine)</option>
+          <option value="0.1">Gold Bar — 1/10 oz (99.99% fine)</option>
+          <option value="32.15">Gold Kilo Bar — 1 kg (99.99% fine)</option>
+          <option value="1" data-type="coin">American Eagle — 1 oz Gold Coin</option>
+          <option value="1" data-type="coin">Canadian Maple Leaf — 1 oz</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantity</label>
+        <input type="number" class="form-control" id="buyQty" value="1" min="1" max="1000" oninput="calcBuy()">
+      </div>
+      <div class="calc-result">
+        <div class="result-row"><span class="result-key">Spot Price</span><span class="result-value" id="buySpot">$2,034.50</span></div>
+        <div class="result-row"><span class="result-key">Premium (3.5%)</span><span class="result-value" id="buyPremium">$71.21</span></div>
+        <div class="result-row"><span class="result-key">Shipping &amp; Insurance</span><span class="result-value">$12.00</span></div>
+        <div class="result-total">
+          <span class="result-total-key">Total Cost</span>
+          <span class="result-total-value" id="buyTotal">$2,117.71</span>
+        </div>
+      </div>
+      <button class="btn-primary btn-full" onclick="openModal('buy')">
+        Proceed to Purchase →
+      </button>
+    </div>
+
+
+    <div class="calc-card">
+      <h3 class="calc-title">Sell Gold <span>Calculator</span></h3>
+      <div class="price-display">
+        <div>
+          <div class="price-label">We Pay (Buy Price)</div>
+          <div class="price-val" id="goldPriceSell">$2,014.20</div>
+          <div class="price-unit" id="sellPriceUnitText">per troy ounce · 99% of spot</div>
+        </div>
+        <div class="price-best">Best Rate</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Gold Type</label>
+        <select class="form-control" id="sellType" onchange="calcSell()">
+          <option value="24">24 Karat (99.9% pure)</option>
+          <option value="22">22 Karat (91.7% pure)</option>
+          <option value="18">18 Karat (75.0% pure)</option>
+          <option value="14">14 Karat (58.3% pure)</option>
+          <option value="10">10 Karat (41.7% pure)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Weight (in grams)</label>
+        <input type="number" class="form-control" id="sellWeight" value="31.1" min="0.1" step="0.1" oninput="calcSell()">
+      </div>
+      <div class="calc-result">
+        <div class="result-row"><span class="result-key">Pure Gold Content</span><span class="result-value" id="sellPure">31.10 g</span></div>
+        <div class="result-row"><span class="result-key">Equivalent in oz</span><span class="result-value" id="sellOz">1.000 oz</span></div>
+        <div class="result-row"><span class="result-key">Payout Rate</span><span class="result-value">99% of spot</span></div>
+        <div class="result-total">
+          <span class="result-total-key">You Receive</span>
+          <span class="result-total-value" id="sellTotal">$2,014.20</span>
+        </div>
+      </div>
+      <button class="btn-outline btn-full" onclick="openModal('sell')">
+        Get Instant Quote →
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="section-eyebrow">Our Inventory</div>
+  <h2 class="section-title">Premium Gold <em>Products</em></h2>
+  <p class="section-sub">Certified, insured, and shipped in secure packaging. All products come with certificates of authenticity.</p>
+
+  <div class="products-filter">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('bar', this)">Gold Bars</button>
+    <button class="filter-btn" onclick="filterProducts('coin', this)">Gold Coins</button>
+    <button class="filter-btn" onclick="filterProducts('round', this)">Gold Rounds</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+
+<section id="why">
+  <div class="section-eyebrow">Our Promise</div>
+  <h2 class="section-title">Why Choose <em>Aurum</em></h2>
+  <p class="section-sub">We've built our reputation on trust, transparency, and competitive pricing since 2008.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <div class="why-title">Bank-Grade Security</div>
+      <p class="why-text">All transactions are encrypted with 256-bit SSL. Physical shipments are fully insured up to $1M per delivery.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📊</div>
+      <div class="why-title">Live Market Prices</div>
+      <p class="why-text">Prices update every 60 seconds from global markets — COMEX, LBMA, and Shanghai Gold Exchange.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <div class="why-title">Certified &amp; Authentic</div>
+      <p class="why-text">Every product is assayed and certified. We partner with PAMP Suisse, Royal Mint, and Perth Mint.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Fast &amp; Secure Shipping</div>
+      <p class="why-text">Discreet, insured delivery in 1–3 business days. Free shipping on orders over $1,000.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="how">
+  <div class="section-eyebrow">Simple Process</div>
+  <h2 class="section-title">How It <em>Works</em></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Browse &amp; Calculate</div>
+      <p class="step-text">Use our live calculator to see real-time gold prices. Choose your product and quantity.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Secure Checkout</div>
+      <p class="step-text">Pay via bank transfer, credit card, or cryptocurrency. All payments are fully secured.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Insured Dispatch</div>
+      <p class="step-text">Your order is packed in discreet, insured packaging and dispatched within 24 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Safe Delivery</div>
+      <p class="step-text">Receive your gold with full documentation, certificate of authenticity, and assay card.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="testimonials">
+  <div class="section-eyebrow">Client Stories</div>
+  <h2 class="section-title">Trusted by <em>Investors</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">The pricing is genuinely the best I've found. Transparent fees, real-time rates, and my gold arrived in perfect condition. I've been a customer for four years.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JM</div>
+        <div>
+          <div class="testi-name">James Morrison</div>
+          <div class="testi-role">Private Investor, London</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">I've sold over 200 oz of gold through Aurum. Their buy prices are consistently above competitors and payment arrives the next business day.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <div class="testi-name">Sandra Reyes</div>
+          <div class="testi-role">Portfolio Manager, NYC</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Started buying gold bars as a hedge last year. The process was incredibly smooth and the team answered every question I had. Highly professional.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Arjun Kapoor</div>
+          <div class="testi-role">Entrepreneur, Singapore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="sell">
+  <div class="sell-grid">
+    <div>
+      <div class="section-eyebrow">Sell With Confidence</div>
+      <h2 class="section-title">Turn Your Gold<br>Into <em>Cash Today</em></h2>
+      <p class="section-sub">We offer some of the highest buyback rates in the market — guaranteed. No hassle, no delays.</p>
+      <div class="sell-process">
+        <div class="sell-step">
+          <div class="sell-step-icon">01</div>
+          <div>
+            <div class="sell-step-title">Get an Instant Quote</div>
+            <p class="sell-step-text">Use our live calculator above for an immediate valuation based on real-time market prices.</p>
+          </div>
+        </div>
+        <div class="sell-step">
+          <div class="sell-step-icon">02</div>
+          <div>
+            <div class="sell-step-title">Ship Your Gold Securely</div>
+            <p class="sell-step-text">We send you a prepaid, fully insured shipping kit. Your gold is covered from the moment it leaves.</p>
+          </div>
+        </div>
+        <div class="sell-step">
+          <div class="sell-step-icon">03</div>
+          <div>
+            <div class="sell-step-title">Receive Your Payment</div>
+            <p class="sell-step-text">Once verified, payment is made within 24 hours via bank transfer or check. No waiting games.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sell-form-card">
+      <h3 class="sell-form-title">Request a Free Kit</h3>
+      <p class="sell-form-sub">Get our prepaid insured shipping kit and sell your gold with complete peace of mind.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-control" placeholder="+1 (000) 000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estimated Value</label>
+        <select class="form-control">
+          <option>Under $1,000</option>
+          <option>$1,000 – $5,000</option>
+          <option selected>$5,000 – $25,000</option>
+          <option>$25,000 – $100,000</option>
+          <option>Over $100,000</option>
+        </select>
+      </div>
+      <button class="btn-primary btn-full" onclick="showToast('Your free kit request has been submitted! We\'ll contact you within 1 business day.')">
+        Request Free Shipping Kit →
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">AUR<span>UM</span></div>
+      <p class="footer-brand-text">The world's most trusted precious metals dealer. Transparent pricing, certified products, and unparalleled service since 2008.</p>
+      <div class="footer-social">
+        <div class="social-btn">𝕏</div>
+        <div class="social-btn">in</div>
+        <div class="social-btn">f</div>
+        <div class="social-btn">▶</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#products">Gold Bars</a></li>
+        <li><a href="#products">Gold Coins</a></li>
+        <li><a href="#products">Gold Rounds</a></li>
+        <li><a href="#">Silver Bars</a></li>
+        <li><a href="#">Platinum</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#sell">Sell Gold</a></li>
+        <li><a href="#">Gold IRA</a></li>
+        <li><a href="#">Vault Storage</a></li>
+        <li><a href="#">Price Alerts</a></li>
+        <li><a href="#">Wholesale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Aurum</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Aurum Precious Metals Ltd. All rights reserved. Prices shown are indicative only.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Risk Disclosure</a>
+    </div>
+  </div>
+</footer>
+
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button>
+    <h3 class="modal-title" id="modalTitle">Confirm Purchase</h3>
+    <p class="modal-sub" id="modalSub">Review your order details below</p>
+    <div class="modal-price-badge">
+      <div class="modal-price-label" id="modalPriceLabel">Total Amount</div>
+      <div class="modal-price" id="modalPrice">$2,117.71</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-control" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Payment Method</label>
+      <select class="form-control">
+        <option>Bank Transfer (0% fee)</option>
+        <option>Credit / Debit Card (1.5% fee)</option>
+        <option>Bitcoin (0.5% fee)</option>
+        <option>Wire Transfer (0% fee)</option>
+      </select>
+    </div>
+    <button class="btn-primary btn-full btn-mt" onclick="confirmOrder()">
+      Confirm &amp; Proceed Securely →
+    </button>
+    <p class="modal-note">🔒 256-bit SSL secured · All prices guaranteed for 10 minutes</p>
+  </div>
+</div>
+
+
+<div class="toast" id="toast">
+  <span class="toast-icon">✦</span>
+  <span class="toast-text" id="toastText">Order confirmed successfully!</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
